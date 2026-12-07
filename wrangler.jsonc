@@ -1,0 +1,9 @@
+{
+  "name": "sree-adhinath-group-llp",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
