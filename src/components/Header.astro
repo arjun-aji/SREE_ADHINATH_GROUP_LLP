@@ -1,0 +1,360 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { siteConfig } from '../data/site';
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <BrandLogo />
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {
+          siteConfig.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link={item.sectionId}
+                class={`nav-link ${item.active ? 'nav-link--active' : ''}`}
+                aria-current={item.active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href={siteConfig.headerCta.href} class="btn btn--secondary btn--secondary-green header-cta">
+        {siteConfig.headerCta.label}
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle neu-sm"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        data-menu-toggle
+      >
+        <span class="hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav-panel" class="mobile-panel" data-mobile-panel hidden>
+    <div class="container">
+      <nav class="mobile-nav neu" aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          {
+            siteConfig.nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  data-mobile-nav-link={item.sectionId}
+                  class={`mobile-nav-link ${item.active ? 'mobile-nav-link--active' : ''}`}
+                  data-mobile-link
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={siteConfig.headerCta.href}
+          class="btn btn--primary mobile-cta"
+          data-mobile-link
+        >
+          {siteConfig.headerCta.label}
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
+
+  // Header scroll shadow (animates ::after opacity via CSS class)
+  if (header) {
+    const syncHeaderScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 10);
+    };
+    syncHeaderScroll();
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  }
+
+  // Mobile neumorphic slide-down menu
+  if (toggleBtn && mobilePanel) {
+    const setOpen = (open: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.classList.toggle('is-open', open);
+      if (open) {
+        mobilePanel.hidden = false;
+        requestAnimationFrame(() => {
+          mobilePanel.classList.add('is-open');
+        });
+      } else {
+        mobilePanel.classList.remove('is-open');
+        const onEnd = () => {
+          if (!mobilePanel.classList.contains('is-open')) {
+            mobilePanel.hidden = true;
+          }
+        };
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          mobilePanel.hidden = true;
+        } else {
+          mobilePanel.addEventListener('transitionend', onEnd, { once: true });
+        }
+      }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    });
+
+    mobilePanel.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 6px 22px rgba(16, 34, 63, 0.08);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .site-header.is-scrolled::after {
+    opacity: 1;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--header-height);
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 1.85rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.125rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--green);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link--active {
+    color: var(--green);
+  }
+
+  .nav-link--active {
+    font-weight: 600;
+  }
+
+  .nav-link:hover::after,
+  .nav-link--active::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    color: var(--navy);
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 20px;
+    height: 14px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--navy);
+    transition: transform 0.24s ease, opacity 0.2s ease;
+  }
+
+  .menu-toggle.is-open .hamburger span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle.is-open .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.is-open .hamburger span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Mobile Panel */
+  .mobile-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 40;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-panel.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .mobile-nav {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-nav-link--active,
+  .mobile-nav-link:hover {
+    color: var(--green);
+    background-color: rgba(10, 107, 75, 0.07);
+    font-weight: 600;
+  }
+
+  .mobile-cta {
+    width: 100%;
+    margin-top: 0.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+
+    .menu-toggle,
+    .mobile-panel {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header::after,
+    .nav-link::after,
+    .hamburger span,
+    .mobile-panel {
+      transition: none !important;
+    }
+  }
+</style>

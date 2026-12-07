@@ -1,0 +1,420 @@
+---
+import { Picture } from 'astro:assets';
+import mistyMountainsImg from '../assets/misty-mountains.jpg';
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site';
+---
+
+<section
+  id="contact"
+  data-page-section="contact"
+  class="contact-section below-fold page-section"
+  aria-labelledby="contact-heading"
+>
+  <div class="contact-backdrop" aria-hidden="true">
+    <Picture
+      src={mistyMountainsImg}
+      formats={['avif', 'webp']}
+      widths={[960, 1440]}
+      sizes="100vw"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class="contact-backdrop-img"
+    />
+  </div>
+
+  <div class="container contact-shell">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2 id="contact-heading" class="section-heading">
+          <span class="line-mask">
+            <span class="line-inner" data-anim="text-line">
+              {siteConfig.contactSection.heading}
+            </span>
+          </span>
+        </h2>
+
+        <p class="contact-desc" data-anim="text-fade">
+          {siteConfig.contactSection.description}
+        </p>
+
+        <ul class="contact-list">
+          {
+            siteConfig.contactSection.channels.map((channel) => (
+              <li data-anim="enquiry-row" data-batch-group="contact">
+                {channel.href ? (
+                  <a
+                    href={channel.href}
+                    class="contact-row"
+                    target={channel.external ? '_blank' : undefined}
+                    rel={channel.external ? 'noopener noreferrer' : undefined}
+                  >
+                    <span class="contact-tile inset icon-tile" data-anim="tile">
+                      <Icon name={channel.icon} size={19} />
+                    </span>
+                    <span class="contact-value">{channel.displayValue}</span>
+                  </a>
+                ) : (
+                  <div class="contact-row contact-row--static">
+                    <span class="contact-tile inset icon-tile" data-anim="tile">
+                      <Icon name={channel.icon} size={19} />
+                    </span>
+                    <span class="contact-value">{channel.displayValue}</span>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="contact-form-card neu" data-anim="card">
+        <form
+          class="contact-form"
+          data-enquiry-form
+          data-whatsapp-number={siteConfig.contactSection.form.whatsappNumber}
+          novalidate
+        >
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="enquiry-name" class="sr-only">Your Name</label>
+              <input
+                id="enquiry-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder={siteConfig.contactSection.form.namePlaceholder}
+                class="form-input inset"
+              />
+            </div>
+            <div class="field-group">
+              <label for="enquiry-phone" class="sr-only">Phone Number</label>
+              <input
+                id="enquiry-phone"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder={siteConfig.contactSection.form.phonePlaceholder}
+                class="form-input inset"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="enquiry-email" class="sr-only">Email Address</label>
+            <input
+              id="enquiry-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder={siteConfig.contactSection.form.emailPlaceholder}
+              class="form-input inset"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="enquiry-message" class="sr-only">Your Enquiry</label>
+            <textarea
+              id="enquiry-message"
+              name="message"
+              rows="4"
+              required
+              placeholder={siteConfig.contactSection.form.messagePlaceholder}
+              class="form-input form-textarea inset"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary form-submit">
+            <span>{siteConfig.contactSection.form.submitLabel}</span>
+            <Icon name="arrow-right" size={17} />
+          </button>
+
+          <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry-form]');
+  const statusEl = document.querySelector<HTMLElement>('[data-form-status]');
+
+  if (form && statusEl) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+
+      if (!name || !phone || !email || !message) {
+        statusEl.textContent = 'Please complete all fields before sending your enquiry.';
+        statusEl.className = 'form-status form-status--error';
+        statusEl.hidden = false;
+        return;
+      }
+
+      const whatsapp = form.dataset.whatsappNumber || '919876543210';
+      const encoded = encodeURIComponent(
+        `Hello SREE ADHINATH GROUP LLP,\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nEnquiry: ${message}`
+      );
+
+      statusEl.innerHTML = `Thank you, <strong>${name.replace(/</g, '&lt;')}</strong>! Your enquiry is ready — <a href="https://wa.me/${whatsapp}?text=${encoded}" target="_blank" rel="noopener noreferrer">continue on WhatsApp</a> or we will reach back shortly.`;
+      statusEl.className = 'form-status form-status--ok';
+      statusEl.hidden = false;
+      form.reset();
+    });
+  }
+</script>
+
+<style>
+  .contact-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 3rem 1.5rem;
+  }
+
+  .contact-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 45%, #000 100%);
+  }
+
+  .contact-backdrop :global(picture),
+  .contact-backdrop-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
+  .contact-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .contact-info {
+    max-width: 440px;
+  }
+
+  .contact-desc {
+    margin-top: 0.875rem;
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--text);
+    border-radius: 12px;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  a.contact-row:hover {
+    color: var(--green);
+    transform: translateX(3px);
+  }
+
+  .contact-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  .contact-value {
+    font-size: 0.96875rem;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  /* Form Card */
+  .contact-form-card {
+    padding: 1.65rem;
+    border-radius: 24px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .form-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.72rem 1rem;
+    border-radius: 13px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--text);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .form-input::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  .form-textarea {
+    min-height: 112px;
+    resize: vertical;
+  }
+
+  .form-submit {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .form-status {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .form-status--ok {
+    color: var(--green-dark);
+  }
+
+  .form-status--ok :global(a) {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .form-status--error {
+    color: #b42318;
+  }
+
+  @media (min-width: 640px) {
+    .form-row-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-form-card {
+      padding: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-section {
+      padding-block: 3rem 4rem;
+    }
+
+    .contact-shell {
+      justify-content: center;
+    }
+
+    .contact-grid {
+      flex: 1 0 auto;
+      grid-template-columns: 0.95fr 1.3fr;
+      gap: 3.5rem;
+    }
+
+    .contact-info {
+      max-width: 490px;
+    }
+
+    .contact-desc {
+      font-size: 1.0625rem;
+    }
+
+    .contact-list {
+      gap: 0.85rem;
+    }
+
+    .contact-tile {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+    }
+
+    .contact-value {
+      font-size: 1.03125rem;
+    }
+
+    .contact-form-card {
+      padding: 2.5rem;
+    }
+
+    .form-input {
+      min-height: 52px;
+      padding: 0.85rem 1.15rem;
+      font-size: 1rem;
+    }
+
+    .form-textarea {
+      min-height: 136px;
+    }
+
+    .form-submit {
+      min-height: 52px;
+      font-size: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-row {
+      transition: none !important;
+    }
+  }
+</style>

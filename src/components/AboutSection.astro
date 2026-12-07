@@ -1,0 +1,195 @@
+---
+import { Picture } from 'astro:assets';
+import wingImg from '../assets/plane-wing-sunset.jpg';
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site';
+---
+
+<section
+  id="about"
+  data-page-section="about"
+  class="about-section below-fold page-section"
+  aria-labelledby="about-heading"
+>
+  <div class="container about-grid">
+    <div class="about-media-wrap">
+      <div class="about-photo" data-anim="photo">
+        <Picture
+          src={wingImg}
+          formats={['avif', 'webp']}
+          widths={[420, 720]}
+          sizes="(max-width: 1023px) 92vw, 390px"
+          alt={siteConfig.aboutSection.imageAlt}
+          loading="lazy"
+          decoding="async"
+          class="about-img"
+        />
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <h2 id="about-heading" class="section-heading">
+        <span class="line-mask">
+          <span class="line-inner" data-anim="text-line">
+            {siteConfig.aboutSection.heading}
+          </span>
+        </span>
+      </h2>
+
+      <p class="about-desc" data-anim="text-fade">
+        {siteConfig.aboutSection.description}
+      </p>
+    </div>
+
+    <div class="about-pillars">
+      {
+        siteConfig.aboutSection.pillars.map((pillar) => (
+          <article class="about-pillar" data-anim="card" data-batch-group="about">
+            <span class="about-tile inset icon-tile" data-anim="tile">
+              <Icon name={pillar.icon} size={26} />
+            </span>
+            <div class="about-pillar-body">
+              <h3 class="about-pillar-title">{pillar.title}</h3>
+              <p class="about-pillar-desc">{pillar.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    padding-block: 3rem;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .about-photo {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-photo);
+    overflow: hidden;
+    box-shadow: var(--shadow-photo);
+    background-color: #dce5ee;
+  }
+
+  .about-photo :global(picture),
+  .about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-copy {
+    max-width: 440px;
+  }
+
+  .about-desc {
+    margin-top: 1rem;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .about-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .about-pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.125rem;
+  }
+
+  .about-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  .about-pillar-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.09375rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .about-pillar-desc {
+    margin-top: 0.3rem;
+    font-size: 0.90625rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-section {
+      padding-block: 3rem;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.25fr 1.1fr 1.08fr;
+      gap: 2.75rem;
+    }
+
+    .about-photo {
+      max-width: none;
+      aspect-ratio: 4 / 3.15;
+    }
+
+    .about-desc {
+      margin-top: 1.15rem;
+      font-size: 1.0625rem;
+      line-height: 1.72;
+    }
+
+    .about-pillars {
+      gap: 1.35rem;
+    }
+
+    .about-pillar {
+      padding: 1.35rem 1.45rem;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fcfdfd 0%, #f5f8f7 100%);
+      box-shadow: var(--shadow-neu);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    .about-tile {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+    }
+
+    .about-pillar-title {
+      font-size: 1.1875rem;
+    }
+
+    .about-pillar-desc {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

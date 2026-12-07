@@ -1,0 +1,245 @@
+---
+import { Image, Picture } from 'astro:assets';
+import forexImg from '../assets/forex-passport.jpg';
+import gayathriLogoImg from '../assets/gayathri_money_exchange_logo_transparent.png';
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site';
+---
+
+<section
+  id="forex"
+  data-page-section="forex"
+  class="forex-section below-fold page-section"
+  aria-labelledby="forex-heading"
+>
+  <div class="container forex-grid">
+    <div class="forex-copy">
+      <div class="forex-brand-badge neu-sm" data-anim="text-fade">
+        <Image
+          src={gayathriLogoImg}
+          width={156}
+          height={87}
+          densities={[1, 2]}
+          format="webp"
+          alt="Gayathri Money Exchange"
+          loading="lazy"
+          decoding="async"
+          class="forex-brand-logo"
+        />
+      </div>
+
+      <h2 id="forex-heading" class="section-heading">
+        {
+          siteConfig.forexSection.headingLines.map((line) => (
+            <span class="line-mask">
+              <span class="line-inner" data-anim="text-line">
+                {line}
+              </span>
+            </span>
+          ))
+        }
+      </h2>
+
+      <p class="forex-desc" data-anim="text-fade">
+        {siteConfig.forexSection.description}
+      </p>
+
+      <div class="forex-cta-wrap" data-anim="text-fade">
+        <a href={siteConfig.forexSection.cta.href} class="btn btn--primary">
+          <span>{siteConfig.forexSection.cta.label}</span>
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+    </div>
+
+    <div class="forex-media-wrap">
+      <div class="forex-photo" data-anim="photo">
+        <Picture
+          src={forexImg}
+          formats={['avif', 'webp']}
+          widths={[420, 720]}
+          sizes="(max-width: 1023px) 92vw, 420px"
+          alt={siteConfig.forexSection.imageAlt}
+          loading="lazy"
+          decoding="async"
+          class="forex-img"
+        />
+      </div>
+    </div>
+
+    <ul class="forex-features">
+      {
+        siteConfig.forexSection.features.map((feat) => (
+          <li class="forex-feature" data-anim="card" data-batch-group="forex">
+            <span class="forex-tile inset icon-tile" data-anim="tile">
+              <Icon name={feat.icon} size={23} />
+            </span>
+            <div class="forex-feature-text">
+              <h3 class="forex-feature-title">{feat.title}</h3>
+              <p class="forex-feature-sub">{feat.subtitle}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .forex-section {
+    padding-block: 3rem;
+  }
+
+  .forex-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .forex-copy {
+    max-width: 380px;
+  }
+
+  .forex-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.9rem;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .forex-brand-logo {
+    width: 148px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .forex-desc {
+    margin-top: 1rem;
+    font-size: 0.96875rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .forex-cta-wrap {
+    margin-top: 1.5rem;
+  }
+
+  .forex-photo {
+    width: 100%;
+    aspect-ratio: 16 / 10.5;
+    border-radius: var(--radius-photo);
+    overflow: hidden;
+    box-shadow: var(--shadow-photo);
+    background-color: #ebe9e4;
+  }
+
+  .forex-photo :global(picture),
+  .forex-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .forex-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .forex-feature {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .forex-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+
+  .forex-feature-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.03125rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .forex-feature-sub {
+    margin-top: 0.15rem;
+    font-size: 0.875rem;
+    line-height: 1.38;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .forex-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .forex-section {
+      padding-block: 3rem;
+    }
+
+    .forex-grid {
+      grid-template-columns: 0.9fr 1.45fr 1.15fr;
+      gap: 2.5rem;
+    }
+
+    .forex-desc {
+      font-size: 1.0625rem;
+      margin-top: 1.15rem;
+    }
+
+    .forex-cta-wrap {
+      margin-top: 1.85rem;
+    }
+
+    .forex-photo {
+      aspect-ratio: 4 / 3;
+    }
+
+    .forex-features {
+      gap: 1rem;
+    }
+
+    .forex-feature {
+      padding: 0.85rem 1.1rem;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fcfdfd 0%, #f5f8f7 100%);
+      box-shadow: var(--shadow-neu-sm);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+    }
+
+    .forex-tile {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+    }
+
+    .forex-feature-title {
+      font-size: 1.125rem;
+    }
+
+    .forex-feature-sub {
+      font-size: 0.90625rem;
+    }
+  }
+</style>

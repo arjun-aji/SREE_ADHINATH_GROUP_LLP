@@ -1,0 +1,409 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/SreeAdhinath_logo_transparent.png';
+import cloudLogoImg from '../assets/cloud_to_cloud_logo_transparent.png';
+import gayathriLogoImg from '../assets/gayathri_money_exchange_logo_transparent.png';
+import Icon from './Icon.astro';
+import { siteConfig } from '../data/site';
+---
+
+<footer class="site-footer below-fold" aria-label="Company details and footer navigation">
+  <div class="container footer-container">
+    <div class="footer-grid">
+      {/* Column 1: Brand Crest + Operating Divisions */}
+      <div class="footer-brand-col">
+        <a href="#home" class="footer-logo-lockup" aria-label={`${siteConfig.companyName} — Back to top`}>
+          <span class="footer-logo-badge">
+            <Image
+              src={logoImg}
+              width={66}
+              height={64}
+              densities={[1, 2]}
+              format="webp"
+              alt="Sree Adhinath Group LLP Logo"
+              loading="lazy"
+              decoding="async"
+              class="footer-logo-img"
+            />
+          </span>
+          <span class="footer-brand-meta">
+            <span class="footer-company-name">{siteConfig.companyName}</span>
+            <span class="footer-partner-line">
+              {siteConfig.footer.partnerName} · {siteConfig.footer.partnerRole}
+            </span>
+          </span>
+        </a>
+
+        <div class="footer-divisions">
+          <a href="#tours" class="footer-division-logo-card" aria-label="Cloud To Cloud Travel and Tours">
+            <Image
+              src={cloudLogoImg}
+              width={150}
+              height={122}
+              densities={[1, 2]}
+              format="webp"
+              alt="Cloud To Cloud Travel and Tours — Your Journey, Our Cloud."
+              loading="lazy"
+              decoding="async"
+              class="footer-division-logo"
+            />
+          </a>
+
+          <a href="#forex" class="footer-division-logo-card" aria-label="Gayathri Money Exchange">
+            <Image
+              src={gayathriLogoImg}
+              width={175}
+              height={98}
+              densities={[1, 2]}
+              format="webp"
+              alt="Gayathri Money Exchange — Your Trusted Money Exchange Partner"
+              loading="lazy"
+              decoding="async"
+              class="footer-division-logo"
+            />
+          </a>
+        </div>
+      </div>
+
+      {/* Column 2: All Visiting Card Services */}
+      <div class="footer-services-col">
+        <h3 class="footer-col-title">Our Services</h3>
+        <ul class="footer-services-list">
+          {
+            siteConfig.footer.cardServices.map((service) => (
+              <li class="footer-service-item">
+                <span class="footer-service-dot" aria-hidden="true"></span>
+                <span>{service}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {/* Column 3: Direct Contact & Office Address */}
+      <div class="footer-contact-col">
+        <h3 class="footer-col-title">Contact &amp; Office</h3>
+
+        <ul class="footer-contact-list">
+          <li>
+            <a href={siteConfig.footer.phoneHref} class="footer-contact-link">
+              <span class="footer-contact-icon">
+                <Icon name="phone" size={16} />
+              </span>
+              <span>{siteConfig.footer.phoneDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.footer.whatsappHref}
+              class="footer-contact-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="footer-contact-icon">
+                <Icon name="whatsapp" size={16} />
+              </span>
+              <span>WhatsApp: {siteConfig.footer.phoneDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${siteConfig.footer.email}`} class="footer-contact-link">
+              <span class="footer-contact-icon">
+                <Icon name="mail" size={16} />
+              </span>
+              <span>{siteConfig.footer.email}</span>
+            </a>
+          </li>
+          <li class="footer-address-row">
+            <span class="footer-contact-icon">
+              <Icon name="pin" size={16} />
+            </span>
+            <span>
+              {siteConfig.footer.addressLine1}
+              <br />
+              {siteConfig.footer.addressLine2}
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-nav-links">
+          {
+            siteConfig.nav.map((item) => (
+              <li>
+                <a href={item.href} class="footer-nav-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <p class="footer-copyright">{siteConfig.footer.copyright}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: linear-gradient(165deg, #0b192f 0%, #10223f 56%, #142a4d 100%);
+    color: #e6eef4;
+    padding-block: 3.25rem 1.75rem;
+    border-top: 3px solid rgba(203, 169, 86, 0.45);
+  }
+
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  /* Column 1: Gold SA Logo + Partner + Divisions */
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: #ffffff;
+    border-radius: 14px;
+  }
+
+  .footer-logo-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 70px;
+    padding: 4px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 178, 96, 0.35);
+    flex-shrink: 0;
+  }
+
+  .footer-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .footer-brand-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .footer-company-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+  }
+
+  .footer-partner-line {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #d9be78;
+  }
+
+  .footer-divisions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .footer-division-logo-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .footer-division-logo-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .footer-division-logo {
+    width: 100%;
+    max-height: 68px;
+    object-fit: contain;
+  }
+
+  /* Column Titles */
+  .footer-col-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+  }
+
+  /* Column 2: Services from Visiting Card */
+  .footer-services-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+  }
+
+  .footer-service-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: rgba(230, 238, 244, 0.88);
+  }
+
+  .footer-service-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #d9be78;
+    flex-shrink: 0;
+  }
+
+  /* Column 3: Contact & Office Address */
+  .footer-contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-contact-link,
+  .footer-address-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.90625rem;
+    line-height: 1.45;
+    color: rgba(230, 238, 244, 0.9);
+    text-decoration: none;
+    word-break: break-word;
+    transition: color 0.2s ease;
+  }
+
+  .footer-contact-link {
+    align-items: center;
+    min-height: 36px;
+  }
+
+  .footer-contact-link:hover,
+  .footer-contact-link:focus-visible {
+    color: #d9be78;
+  }
+
+  .footer-contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d9be78;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Bottom Bar */
+  .footer-bottom {
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .footer-nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+  }
+
+  .footer-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(230, 238, 244, 0.8);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-nav-link:hover,
+  .footer-nav-link:focus-visible {
+    color: #ffffff;
+  }
+
+  .footer-copyright {
+    font-size: 0.8125rem;
+    color: rgba(230, 238, 244, 0.68);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-footer {
+      padding-block: 3.5rem 2rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.25fr 1fr 1.05fr;
+      gap: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-contact-link,
+    .footer-nav-link {
+      transition: none !important;
+    }
+  }
+</style>

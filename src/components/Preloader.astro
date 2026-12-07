@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/SreeAdhinath_logo_transparent.png';
+import { siteConfig } from '../data/site';
+---
+
+<div class="preloader" data-preloader aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-crest neu" data-preloader-crest>
+      <div class="preloader-crest-ring inset">
+        <Image
+          src={logoImg}
+          width={92}
+          height={89}
+          densities={[1, 2]}
+          format="webp"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+          class="preloader-logo"
+        />
+      </div>
+    </div>
+
+    <div class="preloader-wordmark" data-preloader-text>
+      <p class="preloader-name">{siteConfig.companyName}</p>
+      <p class="preloader-tagline">{siteConfig.tagline}</p>
+    </div>
+
+    <div class="preloader-track inset">
+      <div class="preloader-bar" data-preloader-bar></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.92), transparent 62%);
+    will-change: transform, opacity;
+  }
+
+  /* Hidden immediately when JS is off or prefers-reduced-motion is active */
+  :global(html:not(.has-js-anim)) .preloader,
+  :global(html:not(.has-preloader)) .preloader {
+    display: none !important;
+  }
+
+  .preloader-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .preloader-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    padding: 11px;
+  }
+
+  .preloader-crest-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: 12px;
+  }
+
+  .preloader-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .preloader-wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .preloader-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+
+  .preloader-tagline {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .preloader-track {
+    width: 156px;
+    height: 5px;
+    border-radius: 999px;
+    overflow: hidden;
+    padding: 1px;
+  }
+
+  .preloader-bar {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--green);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+</style>

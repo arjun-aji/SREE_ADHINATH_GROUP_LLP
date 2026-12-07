@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/SreeAdhinath_logo_transparent.png';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  compact?: boolean;
+  theme?: 'light' | 'dark';
+}
+
+const { compact = false, theme = 'light' } = Astro.props;
+---
+
+<a
+  href="#home"
+  class={`brand-lockup ${compact ? 'brand-lockup--compact' : ''} ${theme === 'dark' ? 'brand-lockup--dark' : ''}`}
+  aria-label={`${siteConfig.companyName} — Back to top`}
+>
+  <span class="brand-mark-wrap">
+    <Image
+      src={logoImg}
+      width={46}
+      height={44}
+      densities={[1, 2]}
+      format="webp"
+      alt=""
+      loading="eager"
+      decoding="sync"
+      class="brand-mark-img"
+    />
+  </span>
+
+  <span class="brand-divider" aria-hidden="true"></span>
+
+  <span class="brand-text">
+    <span>{siteConfig.companyLines[0]}</span>
+    <span>{siteConfig.companyLines[1]}</span>
+  </span>
+</a>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--navy);
+    min-height: 44px;
+    border-radius: 10px;
+  }
+
+  .brand-mark-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .brand-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(16, 34, 63, 0.18);
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+  }
+
+  .brand-lockup--compact .brand-mark-wrap {
+    width: 38px;
+    height: 36px;
+  }
+
+  .brand-lockup--compact .brand-divider {
+    height: 26px;
+  }
+
+  .brand-lockup--compact .brand-text {
+    font-size: 0.8125rem;
+  }
+
+  .brand-lockup--dark .brand-divider {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .brand-lockup--dark .brand-text {
+    color: #ffffff;
+  }
+
+  @media (max-width: 479px) {
+    .brand-lockup {
+      gap: 0.55rem;
+    }
+
+    .brand-mark-wrap {
+      width: 38px;
+      height: 36px;
+    }
+
+    .brand-text {
+      font-size: 0.8125rem;
+    }
+  }
+</style>
