@@ -124,11 +124,9 @@ function getInitialSlot(index: number): string {
 
                   <div class="pkg-actions">
                     <a
-                      href="#contact"
+                      href={`/tours/${pkg.id}`}
                       class="pkg-explore-btn"
                       data-explore-btn
-                      data-tour-name={pkg.title}
-                      data-tour-duration={pkg.duration}
                       tabindex={slot === '0' ? 0 : -1}
                     >
                       {siteConfig.toursSection.exploreLabel}

@@ -9,10 +9,11 @@ interface Props {
 }
 
 const { compact = false, theme = 'light' } = Astro.props;
+const homeHref = Astro.url.pathname === '/' ? '#home' : '/#home';
 ---
 
 <a
-  href="#home"
+  href={homeHref}
   class={`brand-lockup ${compact ? 'brand-lockup--compact' : ''} ${theme === 'dark' ? 'brand-lockup--dark' : ''}`}
   aria-label={`${siteConfig.companyName} — Back to top`}
 >

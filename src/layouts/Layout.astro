@@ -14,11 +14,13 @@ import { siteConfig } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  showPreloader?: boolean;
 }
 
 const {
   title = siteConfig.seo.title,
   description = siteConfig.seo.description,
+  showPreloader = true,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
@@ -85,13 +87,15 @@ const structuredData = {
     />
 
     <!-- Pre-paint animation readiness + low-tier detection (no FOUC, zero layout shift) -->
-    <script is:inline>
+    <script is:inline define:vars={{ showPreloader }}>
       (function () {
         var root = document.documentElement;
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reduced) {
           root.classList.add('has-js-anim');
-          root.classList.add('has-preloader');
+          if (showPreloader) {
+            root.classList.add('has-preloader');
+          }
         }
         var nav = navigator;
         var conn = nav.connection || nav.mozConnection || nav.webkitConnection;
@@ -109,7 +113,7 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
-    <Preloader />
+    {showPreloader && <Preloader />}
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <slot />
     <WhatsAppFloating />

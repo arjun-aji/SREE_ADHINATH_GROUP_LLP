@@ -5,6 +5,9 @@ import cloudLogoImg from '../assets/cloud_to_cloud_logo_transparent.png';
 import gayathriLogoImg from '../assets/gayathri_money_exchange_logo_transparent.png';
 import Icon from './Icon.astro';
 import { siteConfig } from '../data/site';
+
+const prefix = Astro.url.pathname === '/' ? '' : '/';
+const resolveHref = (href: string) => `${prefix}${href}`;
 ---
 
 <footer class="site-footer below-fold" aria-label="Company details and footer navigation">
@@ -12,7 +15,7 @@ import { siteConfig } from '../data/site';
     <div class="footer-grid">
       {/* Column 1: Brand Crest + Operating Divisions */}
       <div class="footer-brand-col">
-        <a href="#home" class="footer-logo-lockup" aria-label={`${siteConfig.companyName} — Back to top`}>
+        <a href={resolveHref('#home')} class="footer-logo-lockup" aria-label={`${siteConfig.companyName} — Back to top`}>
           <span class="footer-logo-badge">
             <Image
               src={logoImg}
@@ -35,7 +38,7 @@ import { siteConfig } from '../data/site';
         </a>
 
         <div class="footer-divisions">
-          <a href="#tours" class="footer-division-logo-card" aria-label="Cloud To Cloud Travel and Tours">
+          <a href={resolveHref('#tours')} class="footer-division-logo-card" aria-label="Cloud To Cloud Travel and Tours">
             <Image
               src={cloudLogoImg}
               width={150}
@@ -49,7 +52,7 @@ import { siteConfig } from '../data/site';
             />
           </a>
 
-          <a href="#forex" class="footer-division-logo-card" aria-label="Gayathri Money Exchange">
+          <a href={resolveHref('#forex')} class="footer-division-logo-card" aria-label="Gayathri Money Exchange">
             <Image
               src={gayathriLogoImg}
               width={175}
@@ -134,7 +137,7 @@ import { siteConfig } from '../data/site';
           {
             siteConfig.nav.map((item) => (
               <li>
-                <a href={item.href} class="footer-nav-link">
+                <a href={resolveHref(item.href)} class="footer-nav-link">
                   {item.label}
                 </a>
               </li>

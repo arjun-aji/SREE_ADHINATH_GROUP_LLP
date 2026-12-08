@@ -1,0 +1,993 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { tourDetails, type TourDetail, type TourImageKey } from '../../data/tours';
+import { getWhatsAppUrl } from '../../data/site';
+
+import manaliImg from '../../assets/package-manali.jpg';
+import munnarImg from '../../assets/package-munnar.jpg';
+import nepalImg from '../../assets/package-nepal.jpg';
+import lakshadweepImg from '../../assets/package-lakshadweep.jpg';
+import dubaiImg from '../../assets/tour-international.jpg';
+import baliImg from '../../assets/tour-family.jpg';
+import coralImg from '../../assets/detail-coral-reef.jpg';
+import lighthouseImg from '../../assets/detail-lighthouse.jpg';
+import lagoonImg from '../../assets/tropical-lagoon.jpg';
+import wingImg from '../../assets/plane-wing-sunset.jpg';
+import mountainsImg from '../../assets/misty-mountains.jpg';
+import honeymoonImg from '../../assets/tour-honeymoon.jpg';
+
+export function getStaticPaths() {
+  return tourDetails.map((tour) => ({
+    params: { slug: tour.slug },
+    props: { tour },
+  }));
+}
+
+interface Props {
+  tour: TourDetail;
+}
+
+const { tour } = Astro.props;
+
+const imageMap: Record<TourImageKey, ImageMetadata> = {
+  manali: manaliImg,
+  munnar: munnarImg,
+  nepal: nepalImg,
+  lakshadweep: lakshadweepImg,
+  dubai: dubaiImg,
+  bali: baliImg,
+  coral: coralImg,
+  lighthouse: lighthouseImg,
+  lagoon: lagoonImg,
+  wing: wingImg,
+  mountains: mountainsImg,
+  honeymoon: honeymoonImg,
+};
+
+const whatsappBookingUrl = getWhatsAppUrl(
+  `Hello SREE ADHINATH GROUP LLP, I would like complete itinerary, pricing, and availability details for the ${tour.heroTitleLines.join(' ')} (${tour.durationLabel}).`
+);
+
+const pageTitle = `${tour.heroTitleLines.join(' ')} (${tour.durationLabel}) — SREE ADHINATH GROUP LLP`;
+---
+
+<Layout title={pageTitle} description={tour.aboutDescription} showPreloader={false}>
+  <Header />
+
+  <main id="main-content" class="tour-detail-page">
+    {/* 1. Full-bleed Destination Hero */}
+    <section class="pkg-hero" aria-labelledby="pkg-hero-title">
+      <div class="pkg-hero-bg" aria-hidden="true">
+        <Picture
+          src={imageMap[tour.heroImageKey]}
+          formats={['avif', 'webp']}
+          widths={[768, 1280, 1600]}
+          sizes="100vw"
+          alt={tour.heroImageAlt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+          class="pkg-hero-img"
+        />
+        <div class="pkg-hero-scrim"></div>
+      </div>
+
+      <div class="container pkg-hero-inner">
+        <nav class="pkg-breadcrumb-row" aria-label="Breadcrumb" data-anim="hero-fade">
+          <a href="/#tours" class="pkg-inline-back">
+            <Icon name="arrow-left" size={15} />
+            <span>Back</span>
+          </a>
+          <div class="pkg-breadcrumb">
+            <Icon name="home" size={14} />
+            <a href="/#tours">Packages</a>
+            <span aria-hidden="true">&rsaquo;</span>
+            <span>{tour.breadcrumbLabel}</span>
+          </div>
+        </nav>
+
+        <h1 id="pkg-hero-title" class="pkg-hero-title">
+          {
+            tour.heroTitleLines.map((line) => (
+              <span class="line-mask">
+                <span class="line-inner" data-anim="hero-line">
+                  {line}
+                </span>
+              </span>
+            ))
+          }
+        </h1>
+
+        <p class="pkg-hero-subtitle" data-anim="hero-fade">
+          {tour.heroSubtitle}
+        </p>
+
+        <ul class="pkg-hero-meta" data-anim="hero-fade">
+          <li>
+            <Icon name="calendar" size={16} />
+            <span>{tour.durationLabel}</span>
+          </li>
+          <li class="meta-sep" aria-hidden="true"></li>
+          <li>
+            <Icon name="palm" size={16} />
+            <span>{tour.categoryLabel}</span>
+          </li>
+          <li class="meta-sep" aria-hidden="true"></li>
+          <li>
+            <Icon name="boat" size={16} />
+            <span>{tour.themeLabel}</span>
+          </li>
+        </ul>
+
+        <div class="pkg-hero-actions" data-anim="hero-fade">
+          <a
+            href={whatsappBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pkg-hero-wa-btn"
+          >
+            <Icon name="whatsapp" size={19} />
+            <span>Book / Enquire on WhatsApp</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* 2. About The Package */}
+    <section class="pkg-about below-fold" aria-labelledby="pkg-about-heading">
+      <div class="container pkg-about-grid">
+        <div class="pkg-gallery" data-anim="photo">
+          <div class="pkg-gallery-main">
+            <Picture
+              src={imageMap[tour.gallery[0].imageKey]}
+              formats={['avif', 'webp']}
+              widths={[480, 760]}
+              sizes="(max-width: 1023px) 92vw, 540px"
+              alt={tour.gallery[0].alt}
+              loading="lazy"
+              decoding="async"
+              class="gallery-img"
+            />
+          </div>
+          <div class="pkg-gallery-sub">
+            <div class="pkg-gallery-thumb">
+              <Picture
+                src={imageMap[tour.gallery[1].imageKey]}
+                formats={['avif', 'webp']}
+                widths={[280, 440]}
+                sizes="(max-width: 1023px) 45vw, 260px"
+                alt={tour.gallery[1].alt}
+                loading="lazy"
+                decoding="async"
+                class="gallery-img"
+              />
+            </div>
+            <div class="pkg-gallery-thumb">
+              <Picture
+                src={imageMap[tour.gallery[2].imageKey]}
+                formats={['avif', 'webp']}
+                widths={[280, 440]}
+                sizes="(max-width: 1023px) 45vw, 260px"
+                alt={tour.gallery[2].alt}
+                loading="lazy"
+                decoding="async"
+                class="gallery-img"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="pkg-about-copy">
+          <div class="section-eyebrow-row" data-anim="text-fade">
+            <span class="section-eyebrow">ABOUT THE PACKAGE</span>
+            <span class="section-eyebrow-rule" aria-hidden="true"></span>
+          </div>
+
+          <h2 id="pkg-about-heading" class="detail-heading">
+            <span class="line-mask">
+              <span class="line-inner" data-anim="text-line">
+                {tour.aboutHeading}
+              </span>
+            </span>
+          </h2>
+
+          <p class="pkg-about-desc" data-anim="text-fade">
+            {tour.aboutDescription}
+          </p>
+
+          <div class="pkg-features-strip neu" data-anim="card">
+            {
+              tour.overviewFeatures.map((feat) => (
+                <div class="pkg-feature-item">
+                  <span class="pkg-feature-icon inset icon-tile" data-anim="tile">
+                    <Icon name={feat.icon} size={22} />
+                  </span>
+                  <span class="pkg-feature-label">{feat.label}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 3. Package Inclusions & Highlights */}
+    <section class="pkg-inclusions-highlights below-fold" aria-label="Inclusions and highlights">
+      <div class="container pkg-ih-grid">
+        <div class="pkg-inclusions-col">
+          <div class="section-eyebrow-row" data-anim="text-fade">
+            <span class="section-eyebrow">INCLUSIVE OF</span>
+          </div>
+          <h2 class="detail-heading">
+            <span class="line-mask">
+              <span class="line-inner" data-anim="text-line">Package Inclusions</span>
+            </span>
+          </h2>
+
+          <ul class="inclusions-list" data-anim="card">
+            {
+              tour.inclusions.map((item) => (
+                <li class="inclusion-item">
+                  <span class="inclusion-check" aria-hidden="true">
+                    <Icon name="check" size={13} />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="pkg-highlights-col">
+          <div class="section-eyebrow-row" data-anim="text-fade">
+            <span class="section-eyebrow">EXPERIENCE</span>
+          </div>
+          <h2 class="detail-heading">
+            <span class="line-mask">
+              <span class="line-inner" data-anim="text-line">Highlights of the Trip</span>
+            </span>
+          </h2>
+
+          <div class="highlights-grid">
+            {
+              tour.highlights.map((hl) => (
+                <article class="highlight-card neu neu-interactive" data-anim="card">
+                  <div class="highlight-media">
+                    <Picture
+                      src={imageMap[hl.imageKey]}
+                      formats={['avif', 'webp']}
+                      widths={[260, 420]}
+                      sizes="(max-width: 639px) 88vw, 220px"
+                      alt={hl.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class="highlight-img"
+                    />
+                  </div>
+                  <div class="highlight-caption">
+                    <span class="highlight-pin" aria-hidden="true">
+                      <Icon name="pin" size={16} />
+                    </span>
+                    <h3 class="highlight-title">{hl.title}</h3>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 4. Trip Plan Itinerary */}
+    <section class="pkg-itinerary below-fold" aria-labelledby="pkg-itinerary-heading">
+      <div class="container">
+        <div class="section-eyebrow-row" data-anim="text-fade">
+          <span class="section-eyebrow">TRIP PLAN</span>
+        </div>
+        <h2 id="pkg-itinerary-heading" class="detail-heading">
+          <span class="line-mask">
+            <span class="line-inner" data-anim="text-line">
+              {tour.itineraryHeading}
+            </span>
+          </span>
+        </h2>
+
+        <div class={`itinerary-grid itinerary-grid--cols-${tour.itinerary.length > 4 ? 3 : 4}`}>
+          {
+            tour.itinerary.map((dayItem, idx) => (
+              <article class="day-card neu neu-interactive" data-anim="card">
+                <div class="day-badge-row">
+                  <span class="day-pill">
+                    <Icon name="calendar" size={14} />
+                    <span>{dayItem.day}</span>
+                  </span>
+                  {idx < tour.itinerary.length - 1 && (
+                    <span class="day-arrow" aria-hidden="true">
+                      <Icon name="arrow-right" size={15} />
+                    </span>
+                  )}
+                </div>
+
+                <div class="day-title-row">
+                  <span class="day-icon" aria-hidden="true">
+                    <Icon name={dayItem.icon} size={20} />
+                  </span>
+                  <h3 class="day-title">{dayItem.title}</h3>
+                </div>
+
+                <p class="day-desc">{dayItem.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {/* 5. WhatsApp Booking Banner */}
+    <section class="pkg-wa-banner-section below-fold" aria-label="Book on WhatsApp">
+      <div class="container">
+        <div class="pkg-wa-banner" data-anim="card">
+          <div class="pkg-wa-left">
+            <span class="pkg-wa-circle" aria-hidden="true">
+              <Icon name="whatsapp" size={30} />
+            </span>
+            <span class="pkg-wa-divider" aria-hidden="true"></span>
+            <div class="pkg-wa-copy">
+              <p class="pkg-wa-eyebrow">For More Details &amp; Bookings</p>
+              <h2 class="pkg-wa-title">Contact Us on WhatsApp</h2>
+              <p class="pkg-wa-sub">
+                Get complete itinerary, availability and custom package options.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={whatsappBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pkg-wa-cta"
+          >
+            <Icon name="whatsapp" size={19} />
+            <span>Chat on WhatsApp</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {/* Always-visible fixed Back button on bottom-left */}
+  <a href="/#tours" class="floating-back-btn" aria-label="Back to Tours">
+    <Icon name="arrow-left" size={18} />
+    <span>Back</span>
+  </a>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* 1. Hero Banner */
+  .pkg-hero {
+    position: relative;
+    min-height: clamp(320px, 44vh, 420px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #ffffff;
+    padding-block: 2.5rem 2.75rem;
+  }
+
+  .pkg-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .pkg-hero-bg :global(picture),
+  .pkg-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pkg-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(9, 26, 36, 0.88) 0%,
+      rgba(9, 26, 36, 0.62) 48%,
+      rgba(9, 26, 36, 0.18) 100%
+    );
+  }
+
+  .pkg-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .pkg-breadcrumb-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pkg-inline-back,
+  .pkg-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #ffffff;
+    background: rgba(14, 34, 44, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    text-decoration: none;
+  }
+
+  .pkg-inline-back:hover {
+    background: rgba(10, 107, 75, 0.85);
+  }
+
+  .pkg-breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .pkg-breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .pkg-hero-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 4.6vw, 3.65rem);
+    line-height: 1.07;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  }
+
+  .pkg-hero-subtitle {
+    margin-top: 0.65rem;
+    font-size: clamp(1rem, 1.3vw, 1.1875rem);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .pkg-hero-meta {
+    list-style: none;
+    margin: 1.35rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    font-size: 0.90625rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .pkg-hero-meta li:not(.meta-sep) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .meta-sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .pkg-hero-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .pkg-hero-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: linear-gradient(145deg, #149464 0%, var(--green) 100%);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 10px 24px -4px rgba(10, 107, 75, 0.52);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  @media (hover: hover) {
+    .pkg-hero-wa-btn:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .pkg-hero-wa-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Shared Detail Section Headings */
+  .section-eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-eyebrow-rule {
+    flex: 1;
+    height: 1px;
+    background-color: var(--divider);
+  }
+
+  .detail-heading {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: clamp(1.625rem, 2.5vw, 2.2rem);
+    line-height: 1.18;
+    color: var(--navy);
+  }
+
+  /* 2. About The Package */
+  .pkg-about {
+    padding-block: 3rem 2.25rem;
+  }
+
+  .pkg-about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .pkg-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pkg-gallery-main {
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-photo);
+  }
+
+  .pkg-gallery-sub {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .pkg-gallery-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 24px -10px rgba(16, 34, 63, 0.22);
+  }
+
+  .pkg-gallery-main :global(picture),
+  .pkg-gallery-thumb :global(picture),
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pkg-about-desc {
+    margin-top: 0.85rem;
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .pkg-features-strip {
+    margin-top: 1.5rem;
+    padding: 1.1rem 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.65rem;
+  }
+
+  .pkg-feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+  }
+
+  .pkg-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    color: var(--green);
+  }
+
+  .pkg-feature-label {
+    font-size: 0.78125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+
+  /* 3. Package Inclusions & Highlights */
+  .pkg-inclusions-highlights {
+    padding-block: 1.75rem 2.25rem;
+  }
+
+  .pkg-ih-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .inclusions-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+
+  .inclusion-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-block: 0.78rem;
+    border-bottom: 1px solid var(--divider);
+    font-size: 0.9375rem;
+    color: var(--text);
+  }
+
+  .inclusion-item:last-child {
+    border-bottom: none;
+  }
+
+  .inclusion-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--green);
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .highlights-grid {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .highlight-card {
+    overflow: hidden;
+    padding: 0.45rem;
+    border-radius: 18px;
+  }
+
+  .highlight-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+
+  .highlight-media :global(picture),
+  .highlight-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .highlight-caption {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 0.55rem 0.45rem;
+  }
+
+  .highlight-pin {
+    display: inline-flex;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .highlight-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.90625rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  /* 4. Trip Plan Itinerary */
+  .pkg-itinerary {
+    padding-block: 1.75rem 2.5rem;
+  }
+
+  .itinerary-grid {
+    margin-top: 1.35rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .day-card {
+    padding: 1.25rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .day-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .day-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.7rem;
+    border-radius: 8px;
+    background-color: rgba(10, 107, 75, 0.12);
+    color: var(--green-dark);
+    font-size: 0.78125rem;
+    font-weight: 700;
+  }
+
+  .day-arrow {
+    display: none;
+    color: var(--muted);
+    opacity: 0.55;
+  }
+
+  .day-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+  }
+
+  .day-icon {
+    display: inline-flex;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .day-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  .day-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* 5. Dark Green WhatsApp Banner */
+  .pkg-wa-banner-section {
+    padding-block: 1rem 3.5rem;
+  }
+
+  .pkg-wa-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #1b4d37 0%, #0a6b4b 58%, #164432 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 36px -10px rgba(10, 107, 75, 0.38);
+  }
+
+  .pkg-wa-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .pkg-wa-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  .pkg-wa-divider {
+    display: none;
+    width: 1px;
+    height: 62px;
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .pkg-wa-eyebrow {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .pkg-wa-title {
+    margin-top: 0.15rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.2vw, 1.85rem);
+    line-height: 1.18;
+    color: #ffffff;
+  }
+
+  .pkg-wa-sub {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .pkg-wa-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0.78rem 1.5rem;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #0e3a28;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .pkg-wa-cta:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Always-visible Fixed Back Button (Bottom-Left) */
+  .floating-back-btn {
+    position: fixed;
+    left: max(1rem, env(safe-area-inset-left));
+    bottom: max(1.1rem, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    background: linear-gradient(145deg, #ffffff 0%, #f1f5f3 100%);
+    color: var(--navy);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(16, 34, 63, 0.22), 0 0 0 1px rgba(16, 34, 63, 0.08);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  @media (hover: hover) {
+    .floating-back-btn:hover {
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+  }
+
+  .floating-back-btn:active {
+    transform: scale(0.96);
+  }
+
+  @media (min-width: 640px) {
+    .pkg-features-strip {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 1.15rem 1rem;
+    }
+
+    .highlights-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .itinerary-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pkg-wa-divider {
+      display: block;
+    }
+
+    .floating-back-btn {
+      left: 1.5rem;
+      bottom: 1.5rem;
+      padding: 0.72rem 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pkg-about-grid {
+      grid-template-columns: 1fr 1.12fr;
+      gap: 2.75rem;
+    }
+
+    .pkg-ih-grid {
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 3rem;
+    }
+
+    .itinerary-grid--cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .itinerary-grid--cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .day-arrow {
+      display: inline-flex;
+    }
+
+    .pkg-wa-banner {
+      flex-direction: row;
+      align-items: center;
+      padding: 2rem 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pkg-hero-wa-btn,
+    .pkg-wa-cta,
+    .floating-back-btn {
+      transition: none !important;
+    }
+  }
+</style>

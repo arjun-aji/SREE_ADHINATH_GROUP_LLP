@@ -18,4 +18,13 @@ export type IconName =
   | 'mail'
   | 'pin'
   | 'arrow-left'
-  | 'arrow-right';
+  | 'arrow-right'
+  | 'calendar'
+  | 'utensils'
+  | 'mask'
+  | 'doc'
+  | 'check'
+  | 'home'
+  | 'boat'
+  | 'car'
+  | 'mountain';

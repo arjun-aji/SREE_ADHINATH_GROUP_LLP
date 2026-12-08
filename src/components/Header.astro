@@ -1,6 +1,13 @@
 ---
 import BrandLogo from './BrandLogo.astro';
 import { siteConfig } from '../data/site';
+
+const isHome = Astro.url.pathname === '/';
+const isToursRoute = Astro.url.pathname.startsWith('/tours');
+const prefix = isHome ? '' : '/';
+const resolveHref = (href: string) => `${prefix}${href}`;
+const isNavActive = (sectionId: string, defaultActive?: boolean) =>
+  isToursRoute ? sectionId === 'tours' : Boolean(defaultActive);
 ---
 
 <header class="site-header" data-header>
@@ -10,24 +17,27 @@ import { siteConfig } from '../data/site';
     <nav class="desktop-nav" aria-label="Primary navigation">
       <ul class="nav-list">
         {
-          siteConfig.nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                data-nav-link={item.sectionId}
-                class={`nav-link ${item.active ? 'nav-link--active' : ''}`}
-                aria-current={item.active ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
+          siteConfig.nav.map((item) => {
+            const active = isNavActive(item.sectionId, item.active);
+            return (
+              <li>
+                <a
+                  href={resolveHref(item.href)}
+                  data-nav-link={item.sectionId}
+                  class={`nav-link ${active ? 'nav-link--active' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
 
     <div class="header-actions">
-      <a href={siteConfig.headerCta.href} class="btn btn--secondary btn--secondary-green header-cta">
+      <a href={resolveHref(siteConfig.headerCta.href)} class="btn btn--secondary btn--secondary-green header-cta">
         {siteConfig.headerCta.label}
       </a>
 
@@ -53,22 +63,25 @@ import { siteConfig } from '../data/site';
       <nav class="mobile-nav neu" aria-label="Mobile navigation">
         <ul class="mobile-nav-list">
           {
-            siteConfig.nav.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  data-mobile-nav-link={item.sectionId}
-                  class={`mobile-nav-link ${item.active ? 'mobile-nav-link--active' : ''}`}
-                  data-mobile-link
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
+            siteConfig.nav.map((item) => {
+              const active = isNavActive(item.sectionId, item.active);
+              return (
+                <li>
+                  <a
+                    href={resolveHref(item.href)}
+                    data-mobile-nav-link={item.sectionId}
+                    class={`mobile-nav-link ${active ? 'mobile-nav-link--active' : ''}`}
+                    data-mobile-link
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
           }
         </ul>
         <a
-          href={siteConfig.headerCta.href}
+          href={resolveHref(siteConfig.headerCta.href)}
           class="btn btn--primary mobile-cta"
           data-mobile-link
         >
