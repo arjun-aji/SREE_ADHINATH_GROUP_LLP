@@ -8,7 +8,7 @@ import dubaiImg from '../assets/tour-international.jpg';
 import baliImg from '../assets/tour-family.jpg';
 import cloudLogoImg from '../assets/cloud_to_cloud_logo_transparent.png';
 import Icon from './Icon.astro';
-import { siteConfig } from '../data/site';
+import { getWhatsAppUrl, siteConfig } from '../data/site';
 
 const packageImageMap = {
   manali: manaliImg,
@@ -122,16 +122,31 @@ function getInitialSlot(index: number): string {
                     <span class="pkg-meta-pill">{pkg.extraTag}</span>
                   </div>
 
-                  <a
-                    href="#contact"
-                    class="pkg-explore-btn"
-                    data-explore-btn
-                    data-tour-name={pkg.title}
-                    data-tour-duration={pkg.duration}
-                    tabindex={slot === '0' ? 0 : -1}
-                  >
-                    {siteConfig.toursSection.exploreLabel}
-                  </a>
+                  <div class="pkg-actions">
+                    <a
+                      href="#contact"
+                      class="pkg-explore-btn"
+                      data-explore-btn
+                      data-tour-name={pkg.title}
+                      data-tour-duration={pkg.duration}
+                      tabindex={slot === '0' ? 0 : -1}
+                    >
+                      {siteConfig.toursSection.exploreLabel}
+                    </a>
+                    <a
+                      href={getWhatsAppUrl(
+                        `Hello Cloud To Cloud Travel & Tours, I would like to enquire about the ${pkg.title} (${pkg.duration}) package.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pkg-wa-btn"
+                      data-pkg-wa-btn
+                      aria-label={`WhatsApp enquiry for ${pkg.title}`}
+                      tabindex={slot === '0' ? 0 : -1}
+                    >
+                      <Icon name="whatsapp" size={18} />
+                    </a>
+                  </div>
                 </div>
               </article>
             );
@@ -193,6 +208,10 @@ function getInitialSlot(index: number): string {
         const exploreBtn = card.querySelector<HTMLAnchorElement>('[data-explore-btn]');
         if (exploreBtn) {
           exploreBtn.tabIndex = slot === '0' ? 0 : -1;
+        }
+        const waBtn = card.querySelector<HTMLAnchorElement>('[data-pkg-wa-btn]');
+        if (waBtn) {
+          waBtn.tabIndex = slot === '0' ? 0 : -1;
         }
       });
     };
@@ -315,7 +334,7 @@ function getInitialSlot(index: number): string {
     });
 
     // Prefill enquiry message when clicking Explore on a package
-    deckRoot.querySelectorAll<HTMLAnchorElement>('[data-explore-btn]').forEach((btn) => {
+    deckRoot.querySelectorAll<HTMLAnchorElement>('[data-explore-btn], [data-pkg-wa-btn]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         if (performance.now() < suppressClickUntil) {
           e.preventDefault();
@@ -324,7 +343,7 @@ function getInitialSlot(index: number): string {
         const name = btn.dataset.tourName;
         const duration = btn.dataset.tourDuration;
         const textarea = document.querySelector<HTMLTextAreaElement>('#enquiry-message');
-        if (textarea && name) {
+        if (textarea && name && duration) {
           textarea.value = `Hello, I would like to explore the ${name} (${duration}) package. Please share itinerary and pricing details.`;
         }
       });
@@ -563,12 +582,18 @@ function getInitialSlot(index: number): string {
     border: 1px solid rgba(255, 255, 255, 0.18);
   }
 
-  .pkg-explore-btn {
+  .pkg-actions {
     margin-top: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .pkg-explore-btn {
+    flex: 1 1 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
     min-height: 44px;
     border-radius: 999px;
     background-color: #ffffff;
@@ -581,7 +606,23 @@ function getInitialSlot(index: number): string {
       color 0.2s ease;
   }
 
-  .pkg-card:not([data-slot='0']) .pkg-explore-btn {
+  .pkg-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, #128c5e 0%, var(--green) 100%);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(10, 107, 75, 0.35);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pkg-card:not([data-slot='0']) .pkg-explore-btn,
+  .pkg-card:not([data-slot='0']) .pkg-wa-btn {
     pointer-events: none;
   }
 
@@ -590,6 +631,10 @@ function getInitialSlot(index: number): string {
       background-color: var(--green);
       color: #ffffff;
       transform: translateY(-1px);
+    }
+
+    .pkg-wa-btn:hover {
+      transform: translateY(-1px) scale(1.04);
     }
   }
 
@@ -600,19 +645,31 @@ function getInitialSlot(index: number): string {
     align-items: center;
     justify-content: center;
     gap: 1.35rem;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .deck-arrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     color: var(--navy);
     cursor: pointer;
     padding: 0;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
     transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .deck-arrow :global(svg) {
+    pointer-events: none;
   }
 
   @media (hover: hover) {

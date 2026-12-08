@@ -1,7 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { services } from '../data/services';
-import { siteConfig } from '../data/site';
+import { getWhatsAppUrl, siteConfig } from '../data/site';
+
+const servicesWhatsappUrl = getWhatsAppUrl(
+  'Hello SREE ADHINATH GROUP LLP, I would like to enquire about your travel, ticketing, visa, or forex services.'
+);
 ---
 
 <section
@@ -12,16 +16,30 @@ import { siteConfig } from '../data/site';
 >
   <div class="container">
     <div class="services-header">
-      <h2 id="services-heading" class="section-heading">
-        <span class="line-mask">
-          <span class="line-inner" data-anim="text-line">
-            {siteConfig.servicesSection.heading}
+      <div class="services-header-copy">
+        <h2 id="services-heading" class="section-heading">
+          <span class="line-mask">
+            <span class="line-inner" data-anim="text-line">
+              {siteConfig.servicesSection.heading}
+            </span>
           </span>
-        </span>
-      </h2>
-      <p class="services-subtitle" data-anim="text-fade">
-        {siteConfig.servicesSection.subtitle}
-      </p>
+        </h2>
+        <p class="services-subtitle" data-anim="text-fade">
+          {siteConfig.servicesSection.subtitle}
+        </p>
+      </div>
+
+      <div class="services-header-cta" data-anim="text-fade">
+        <a
+          href={servicesWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp Enquiry</span>
+        </a>
+      </div>
     </div>
 
     <div class="services-grid">
@@ -52,8 +70,18 @@ import { siteConfig } from '../data/site';
   }
 
   .services-header {
-    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
     margin-bottom: 2.25rem;
+  }
+
+  .services-header-copy {
+    max-width: 580px;
+  }
+
+  .services-header-cta {
+    flex-shrink: 0;
   }
 
   .services-subtitle {
@@ -115,8 +143,15 @@ import { siteConfig } from '../data/site';
     }
 
     .services-header {
-      max-width: 650px;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
       margin-bottom: 2.75rem;
+    }
+
+    .services-header-copy {
+      max-width: 650px;
     }
 
     .services-subtitle {

@@ -2,7 +2,11 @@
 import { Picture } from 'astro:assets';
 import wingImg from '../assets/plane-wing-sunset.jpg';
 import Icon from './Icon.astro';
-import { siteConfig } from '../data/site';
+import { getWhatsAppUrl, siteConfig } from '../data/site';
+
+const aboutWhatsappUrl = getWhatsAppUrl(
+  'Hello SREE ADHINATH GROUP LLP, I would like to know more about your travel and money exchange services.'
+);
 ---
 
 <section
@@ -39,6 +43,18 @@ import { siteConfig } from '../data/site';
       <p class="about-desc" data-anim="text-fade">
         {siteConfig.aboutSection.description}
       </p>
+
+      <div class="about-cta-wrap" data-anim="text-fade">
+        <a
+          href={aboutWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp Enquiry</span>
+        </a>
+      </div>
     </div>
 
     <div class="about-pillars">
@@ -97,6 +113,10 @@ import { siteConfig } from '../data/site';
     font-size: 0.96875rem;
     line-height: 1.65;
     color: var(--muted);
+  }
+
+  .about-cta-wrap {
+    margin-top: 1.4rem;
   }
 
   .about-pillars {

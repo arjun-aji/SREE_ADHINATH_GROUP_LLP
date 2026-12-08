@@ -2,7 +2,11 @@
 import { Picture } from 'astro:assets';
 import mistyMountainsImg from '../assets/misty-mountains.jpg';
 import Icon from './Icon.astro';
-import { siteConfig } from '../data/site';
+import { getWhatsAppUrl, siteConfig } from '../data/site';
+
+const contactWhatsappUrl = getWhatsAppUrl(
+  'Hello SREE ADHINATH GROUP LLP, I have a travel or money exchange enquiry.'
+);
 ---
 
 <section
@@ -128,10 +132,22 @@ import { siteConfig } from '../data/site';
             ></textarea>
           </div>
 
-          <button type="submit" class="btn btn--primary form-submit">
-            <span>{siteConfig.contactSection.form.submitLabel}</span>
-            <Icon name="arrow-right" size={17} />
-          </button>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary form-submit">
+              <span>{siteConfig.contactSection.form.submitLabel}</span>
+              <Icon name="arrow-right" size={17} />
+            </button>
+
+            <a
+              href={contactWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp form-wa-btn"
+            >
+              <Icon name="whatsapp" size={18} />
+              <span>WhatsApp Enquiry</span>
+            </a>
+          </div>
 
           <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
         </form>
@@ -160,7 +176,7 @@ import { siteConfig } from '../data/site';
         return;
       }
 
-      const whatsapp = form.dataset.whatsappNumber || '919876543210';
+      const whatsapp = form.dataset.whatsappNumber || '917034169495';
       const encoded = encodeURIComponent(
         `Hello SREE ADHINATH GROUP LLP,\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nEnquiry: ${message}`
       );
@@ -321,9 +337,22 @@ import { siteConfig } from '../data/site';
     resize: vertical;
   }
 
-  .form-submit {
-    width: 100%;
+  .form-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
     margin-top: 0.25rem;
+  }
+
+  .form-submit,
+  .form-wa-btn {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .form-actions {
+      grid-template-columns: 1.2fr 1fr;
+    }
   }
 
   .form-status {

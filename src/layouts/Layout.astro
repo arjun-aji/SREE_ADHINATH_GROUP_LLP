@@ -8,6 +8,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '../styles/global.css';
 import Preloader from '../components/Preloader.astro';
+import WhatsAppFloating from '../components/WhatsAppFloating.astro';
 import { siteConfig } from '../data/site';
 
 interface Props {
@@ -111,6 +112,7 @@ const structuredData = {
     <Preloader />
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <slot />
+    <WhatsAppFloating />
     <script>
       import { initAnimations } from '../scripts/animations';
       initAnimations();

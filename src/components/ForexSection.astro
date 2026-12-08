@@ -3,7 +3,11 @@ import { Image, Picture } from 'astro:assets';
 import forexImg from '../assets/forex-passport.jpg';
 import gayathriLogoImg from '../assets/gayathri_money_exchange_logo_transparent.png';
 import Icon from './Icon.astro';
-import { siteConfig } from '../data/site';
+import { getWhatsAppUrl, siteConfig } from '../data/site';
+
+const forexWhatsappUrl = getWhatsAppUrl(
+  'Hello Gayathri Money Exchange, I would like to enquire about currency exchange / forex rates.'
+);
 ---
 
 <section
@@ -48,6 +52,15 @@ import { siteConfig } from '../data/site';
         <a href={siteConfig.forexSection.cta.href} class="btn btn--primary">
           <span>{siteConfig.forexSection.cta.label}</span>
           <Icon name="arrow-right" size={17} />
+        </a>
+        <a
+          href={forexWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp Enquiry</span>
         </a>
       </div>
     </div>
@@ -126,6 +139,10 @@ import { siteConfig } from '../data/site';
 
   .forex-cta-wrap {
     margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem;
   }
 
   .forex-photo {

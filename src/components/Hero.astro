@@ -5,7 +5,11 @@ import wingImg from '../assets/plane-wing-sunset.jpg';
 import cloudLogoImg from '../assets/cloud_to_cloud_logo_transparent.png';
 import gayathriLogoImg from '../assets/gayathri_money_exchange_logo_transparent.png';
 import Icon from './Icon.astro';
-import { siteConfig } from '../data/site';
+import { getWhatsAppUrl, siteConfig } from '../data/site';
+
+const heroWhatsappUrl = getWhatsAppUrl(
+  'Hello SREE ADHINATH GROUP LLP, I would like to enquire about Travel & Tour Solutions.'
+);
 
 const divisionLogos = {
   'plane-route': { src: cloudLogoImg, width: 92, height: 75, alt: 'Cloud To Cloud Travel and Tours' },
@@ -45,6 +49,15 @@ const divisionLogos = {
           </a>
           <a href={siteConfig.hero.secondaryCta.href} class="btn btn--secondary hero-btn">
             {siteConfig.hero.secondaryCta.label}
+          </a>
+          <a
+            href={heroWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp hero-btn"
+          >
+            <Icon name="whatsapp" size={18} />
+            <span>WhatsApp Enquiry</span>
           </a>
         </div>
       </div>

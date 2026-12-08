@@ -290,6 +290,7 @@ export const siteConfig = {
     partnerRole: 'Designated Partner',
     phoneDisplay: '+91 70341 69495',
     phoneHref: 'tel:+917034169495',
+    whatsappNumber: '917034169495',
     whatsappHref: 'https://wa.me/917034169495',
     email: 'vimod.gayathriofficial@gmail.com',
     addressLine1: 'Jawaharpark Jn, Opp. Mangala Hospital',
@@ -318,3 +319,9 @@ export const siteConfig = {
     copyright: '© 2025 SREE ADHINATH GROUP LLP. All Rights Reserved.',
   },
 } as const;
+
+export function getWhatsAppUrl(message?: string): string {
+  const base = `https://wa.me/${siteConfig.footer.whatsappNumber}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message)}`;
+}

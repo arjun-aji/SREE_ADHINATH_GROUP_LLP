@@ -75,6 +75,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+a,
+button,
+input,
+textarea,
+select,
+[role='button'] {
+  touch-action: manipulation;
+}
+
 img,
 svg {
   display: block;
@@ -269,6 +278,22 @@ p {
   color: var(--green);
   padding: 0.5625rem 1.25rem;
   font-size: 0.875rem;
+}
+
+.btn--whatsapp {
+  background: linear-gradient(145deg, #edf8f2 0%, #dff2e8 100%);
+  color: #085d40;
+  border: 1px solid rgba(10, 107, 75, 0.22);
+  box-shadow: var(--shadow-neu-sm);
+}
+
+.btn--whatsapp::after {
+  box-shadow: var(--shadow-neu);
+}
+
+.btn--whatsapp:hover {
+  background: linear-gradient(145deg, #e2f5eb 0%, #d4eddf 100%);
+  color: #064a32;
 }
 
 @media (hover: hover) {
